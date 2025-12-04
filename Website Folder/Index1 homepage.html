@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroFlow Energy | Sustainable Hydroelectric Power</title>
+    <link rel="stylesheet" href="style1.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Hydro<span class="highlight">Flow</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#technology" class="nav-link">Technology</a></li>
+                <li><a href="#investors" class="nav-link">Investors</a></li>
+                <li><a href="#sustainability" class="nav-link">Impact</a></li>
+                <li><a href="#contact" class="nav-link btn-nav">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Powering the Future with <br>Clean Hydro Energy</h1>
+            <p>Sustainable. Reliable. Profitable. Join us in harnessing the power of water to light up the world.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Contact Us</a>
+                <a href="#projects" class="btn btn-outline">View Our Projects</a>
+                <a href="#" class="btn btn-secondary"><i class="fas fa-file-download"></i> Investor Report</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-history icon"></i>
+                    <h3>Our History</h3>
+                    <p>Founded in 1985, HydroFlow has evolved from a single dam operator to a multinational clean energy leader, pioneering sustainable water management.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-users icon"></i>
+                    <h3>Our Team</h3>
+                    <p>Led by CEO Dr. Elena Rivers, our team consists of world-class engineers, environmental scientists, and financial strategists dedicated to green energy.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-hand-holding-heart icon"></i>
+                    <h3>Core Values</h3>
+                    <p>Integrity, Sustainability, and Innovation. We believe in generating power without compromising the ecological balance of our rivers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Projects (Interactive Map Simulation) -->
+    <section id="projects" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Our Projects</h2>
+            <p class="section-subtitle">Explore our operational and planned sites across the globe.</p>
+            
+            <div class="map-container">
+                <!-- Using a gradient to simulate a map background for this demo -->
+                <div class="interactive-map" id="map-area">
+                    <div class="map-point operational" style="top: 30%; left: 20%;" data-info="<h3>Blue River Dam</h3><p>Status: <strong>Operational</strong></p><p>Capacity: 450 MW</p>"></div>
+                    <div class="map-point planned" style="top: 50%; left: 60%;" data-info="<h3>Highland Hydro Project</h3><p>Status: <strong>Planned (2026)</strong></p><p>Capacity: 1200 MW</p>"></div>
+                    <div class="map-point operational" style="top: 70%; left: 40%;" data-info="<h3>Valley Stream Plant</h3><p>Status: <strong>Operational</strong></p><p>Capacity: 300 MW</p>"></div>
+                </div>
+                <div class="map-details" id="map-details">
+                    <h3>Select a location on the map</h3>
+                    <p>Click on the dots to view project specifications.</p>
+                    <div class="legend">
+                        <span class="dot operational"></span> Operational
+                        <span class="dot planned"></span> Planned
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology & Innovation -->
+    <section id="technology" class="section">
+        <div class="container">
+            <h2 class="section-title">Technology & Innovation</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9f302e683800?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Turbine Tech">
+                    <div class="tech-info">
+                        <h3>Fish-Friendly Turbines</h3>
+                        <p>Our proprietary turbine design creates 98% less aquatic impact while maintaining high efficiency.</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="AI Monitoring">
+                    <div class="tech-info">
+                        <h3>AI Flow Prediction</h3>
+                        <p>We use machine learning to predict rainfall and river flow, optimizing power generation output.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investor Relations -->
+    <section id="investors" class="section bg-blue">
+        <div class="container">
+            <h2 class="section-title text-white">Investor Relations</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3 class="counter" data-target="2500">0</h3>
+                    <p>MW Installed Capacity</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Active Projects</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="counter" data-target="120">0</h3>
+                    <p>Million $ Annual Revenue</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="counter" data-target="40000">0</h3>
+                    <p>Homes Powered</p>
+                </div>
+            </div>
+            <div class="investor-cta">
+                <button class="btn btn-secondary">Download Q3 Financial Report</button>
+                <button class="btn btn-outline-light">Stock Information</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Sustainability (Split) -->
+    <section id="sustainability" class="section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="half news-section">
+                    <h2>News & Media</h2>
+                    <article class="news-item">
+                        <span class="date">Oct 12, 2023</span>
+                        <h4>HydroFlow Expands to South America</h4>
+                        <a href="#">Read More &rarr;</a>
+                    </article>
+                    <article class="news-item">
+                        <span class="date">Sep 05, 2023</span>
+                        <h4>Q3 Earnings Call Announcement</h4>
+                        <a href="#">Read More &rarr;</a>
+                    </article>
+                </div>
+                <div class="half impact-section">
+                    <h2>Sustainability & Impact</h2>
+                    <p>We are committed to the UN Sustainable Development Goals.</p>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-leaf"></i> Net Zero Carbon Emissions by 2030</li>
+                        <li><i class="fas fa-water"></i> River Ecosystem Restoration</li>
+                        <li><i class="fas fa-users"></i> Community Relocation Support Programs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Headquarters</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Energy Blvd, Innovation City, NY</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> investors@hydroflow.com</p>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <select>
+                        <option>Investor Inquiry</option>
+                        <option>Media Inquiry</option>
+                        <option>General Question</option>
+                    </select>
+                    <textarea placeholder="Message" rows="5"></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>HydroFlow</h4>
+                <p>Clean Energy for a Brighter Tomorrow.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#investors">Investors</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 HydroFlow Energy Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Script1.js"></script>
+</body>
+</html>
