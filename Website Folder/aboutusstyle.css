@@ -1,0 +1,93 @@
+/* --- ABOUT PAGE SPECIFIC STYLES --- */
+
+/* Hero Section with Dynamic Gradient */
+.about-hero {
+    height: 60vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: rgb(59, 98, 250);
+    padding: 0 20px;
+    margin-top: 60px; /* Offset for fixed navbar */
+}
+.about-hero h1 { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.about-hero p { font-size: 1.2rem; max-width: 600px; opacity: 0.9; }
+
+/* HQ Section */
+.hq-section {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 50px; background: white; border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    overflow: hidden; margin-top: -50px; z-index: 10; position: relative;
+    padding: 0;
+}
+.hq-image { flex: 1; height: 450px; }
+.hq-image img { width: 100%; height: 100%; object-fit: cover; }
+.hq-content { flex: 1; padding: 50px; }
+.hq-content h2 { color: var(--primary-blue); margin-bottom: 15px; font-size: 2rem; }
+.hq-content ul { list-style: none; margin-top: 20px; }
+.hq-content ul li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+.hq-content ul li i { color: var(--primary-green); font-size: 1.2rem; }
+
+/* Engineer/Staff Cards (Portfolio Style) */
+.staff-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px; margin-top: 50px;
+}
+.staff-card {
+    background: white; border-radius: 15px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s ease; position: relative;
+    border-top: 4px solid transparent;
+}
+.staff-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border-top: 4px solid var(--primary-green);
+}
+.staff-img-wrapper {
+    height: 250px; overflow: hidden; position: relative;
+}
+.staff-img-wrapper img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+}
+.staff-card:hover .staff-img-wrapper img { transform: scale(1.1); }
+
+/* Overlay on Hover */
+.staff-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 78, 146, 0.8);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; transition: 0.3s;
+}
+.staff-card:hover .staff-overlay { opacity: 1; }
+.btn-portfolio {
+    border: 1px solid white; color: white; padding: 10px 20px;
+    border-radius: 30px; font-weight: bold; font-size: 0.9rem;
+}
+.btn-portfolio:hover { background: white; color: var(--primary-blue); }
+
+.staff-info { padding: 25px; text-align: center; }
+.staff-info h3 { color: var(--dark-blue); margin-bottom: 5px; }
+.staff-role { color: var(--primary-green); font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; display: block; }
+.staff-bio { font-size: 0.85rem; color: #666; line-height: 1.6; }
+
+/* Contact Cards Grid */
+.contact-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+    margin-top: 50px;
+}
+.contact-card {
+    background: white; padding: 30px; border-radius: 15px; text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid #eee;
+    transition: 0.3s;
+}
+.contact-card:hover { border-color: var(--primary-green); transform: translateY(-5px); }
+.contact-card i { font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px; }
+.contact-card h4 { margin-bottom: 10px; color: var(--dark-blue); }
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .hq-section { flex-direction: column; }
+    .hq-image { width: 100%; height: 300px; }
+    .contact-grid { grid-template-columns: 1fr; }
+}

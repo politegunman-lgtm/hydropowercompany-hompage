@@ -3,179 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HydroFlow | Admin Dashboard</title>
-    <link rel="stylesheet" href="admin2.css">
+    <title>Admin Portal | HydroMamfe</title>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Link to the specific Admin CSS -->
+    <link rel="stylesheet" href="adminstyle.css">
 </head>
 <body>
 
-    <div class="dashboard-container">
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-bg-overlay"></div>
+        <div class="login-box">
+            <div class="brand-header">
+                <h2>Hydro<span class="green-text">Mamfe</span></h2>
+                <p>Secure Management Portal</p>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            
+            <button class="btn-login" onclick="adminLogin()">Access Dashboard <i class="fas fa-arrow-right"></i></button>
+            <p id="login-error"><i class="fas fa-exclamation-circle"></i> Invalid Credentials</p>
+        </div>
+    </div>
+
+    <!-- 2. DASHBOARD INTERFACE -->
+    <div id="dashboard">
         
         <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar">
             <div class="sidebar-header">
-                <h2>Hydro<span class="highlight">Flow</span></h2>
-                <span class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></span>
+                <h3>Hydro<span class="green-text">Mamfe</span></h3>
             </div>
-
-            <ul class="sidebar-menu">
-                <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                <li><a href="#"><i class="fas fa-map-marked-alt"></i> Manage Projects</a></li>
-                <li><a href="#"><i class="fas fa-chart-line"></i> Investor Data</a></li>
-                <li><a href="#"><i class="fas fa-newspaper"></i> News Updates</a></li>
-                <li><a href="#"><i class="fas fa-envelope"></i> Messages <span class="badge">3</span></a></li>
-                <li><a href="#"><i class="fas fa-cogs"></i> Settings</a></li>
-                <li class="logout"><a href="index.html"><i class="fas fa-sign-out-alt"></i> Back to Website</a></li>
+            <ul class="menu">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="Indexhomepage.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Live Site</a></li>
+                <li onclick="resetDefaults()"><a href="#"><i class="fas fa-undo"></i> Reset Data</a></li>
             </ul>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=2e8b57&color=fff" alt="User">
+                    <div>
+                        <small>Logged in as</small>
+                        <strong>Administrator</strong>
+                    </div>
+                </div>
+                <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
-            
-            <!-- Top Header -->
-            <header>
-                <div class="menu-toggle" id="sidebar-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <div class="header-title">
-                    <h1>System Overview</h1>
-                </div>
-                <div class="user-wrapper">
-                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=004e92&color=fff" alt="Profile" class="user-img">
-                    <div>
-                        <h4>Admin User</h4>
-                        <small>Super Admin</small>
-                    </div>
+            <header class="top-bar">
+                <h2>Content Manager</h2>
+                <div class="status-badge">
+                    <span class="dot"></span> System Operational
                 </div>
             </header>
 
-            <!-- Dashboard Cards -->
-            <div class="cards">
-                <div class="card-single">
-                    <div>
-                        <h1>2,500 MW</h1>
-                        <span>Current Output</span>
-                    </div>
-                    <div>
-                        <i class="fas fa-bolt icon-bg"></i>
-                    </div>
-                </div>
-
-                <div class="card-single">
-                    <div>
-                        <h1>15</h1>
-                        <span>Active Sites</span>
-                    </div>
-                    <div>
-                        <i class="fas fa-industry icon-bg"></i>
-                    </div>
-                </div>
-
-                <div class="card-single">
-                    <div>
-                        <h1>$120M</h1>
-                        <span>Revenue (YTD)</span>
-                    </div>
-                    <div>
-                        <i class="fas fa-dollar-sign icon-bg"></i>
-                    </div>
-                </div>
-
-                <div class="card-single">
-                    <div>
-                        <h1>18</h1>
-                        <span>Pending Inquiries</span>
-                    </div>
-                    <div>
-                        <i class="fas fa-envelope-open-text icon-bg"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Projects & Output Chart Simulation -->
-            <div class="recent-grid">
+            <div class="content-wrapper">
                 
-                <!-- Project List Table -->
-                <div class="projects-card">
-                    <div class="card-header">
-                        <h3>Recent Project Updates</h3>
-                        <button class="btn-sm">See all <i class="fas fa-arrow-right"></i></button>
+                <!-- Status Card -->
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>Last Update Pushed</h4>
+                        <p id="last-update">No updates yet</p>
                     </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table width="100%">
-                                <thead>
-                                    <tr>
-                                        <td>Project Name</td>
-                                        <td>Location</td>
-                                        <td>Status</td>
-                                        <td>Capacity</td>
-                                        <td>Action</td>
-                                    </tr>
-                                </thead>
-                                <tbody id="project-table-body">
-                                    <tr>
-                                        <td>Blue River Dam</td>
-                                        <td>Colorado, USA</td>
-                                        <td><span class="status green">Operational</span></td>
-                                        <td>450 MW</td>
-                                        <td><i class="fas fa-edit action-icon"></i> <i class="fas fa-trash action-icon delete-btn"></i></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Highland Hydro</td>
-                                        <td>Scotland, UK</td>
-                                        <td><span class="status orange">Planned</span></td>
-                                        <td>1200 MW</td>
-                                        <td><i class="fas fa-edit action-icon"></i> <i class="fas fa-trash action-icon delete-btn"></i></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Amazon Basin 2</td>
-                                        <td>Brazil</td>
-                                        <td><span class="status red">Maintenance</span></td>
-                                        <td>800 MW</td>
-                                        <td><i class="fas fa-edit action-icon"></i> <i class="fas fa-trash action-icon delete-btn"></i></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                </div>
+
+                <!-- Edit Form -->
+                <form id="content-form" class="editor-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-edit"></i> Edit Website Content</h3>
+                        <button type="button" class="btn-save" onclick="saveContent()">
+                            <i class="fas fa-save"></i> Push Changes
+                        </button>
+                    </div>
+
+                    <!-- Hero Section -->
+                    <div class="form-section">
+                        <h4 class="section-label">Hero Section (Homepage)</h4>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Main Headline</label>
+                                <input type="text" id="in-heroTitle" placeholder="e.g. Powering the Future">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Sub-Headline / Description</label>
+                                <textarea id="in-heroDesc" rows="3"></textarea>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Quick Action / Add News -->
-                <div class="customers-card">
-                    <div class="card-header">
-                        <h3>Post News Update</h3>
+                    <!-- Stats Section -->
+                    <div class="form-section">
+                        <h4 class="section-label">Project Statistics</h4>
+                        <div class="form-grid three-col">
+                            <div class="form-group">
+                                <label><i class="fas fa-bolt"></i> Capacity (MW)</label>
+                                <input type="text" id="in-statMw">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-home"></i> Homes</label>
+                                <input type="text" id="in-statHomes">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-leaf"></i> CO2 Reduced</label>
+                                <input type="text" id="in-statCo2">
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <form id="news-form" class="admin-form">
-                            <div class="form-group">
-                                <label>News Title</label>
-                                <input type="text" id="news-title" placeholder="e.g. Q4 Financials Released" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Category</label>
-                                <select>
-                                    <option>Investor Relations</option>
-                                    <option>Project Update</option>
-                                    <option>Sustainability</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Summary</label>
-                                <textarea rows="3"></textarea>
-                            </div>
-                            <button type="submit" class="btn-block">Publish Update</button>
-                        </form>
-                    </div>
-                </div>
 
+                    <!-- Project Details -->
+                    <div class="form-section">
+                        <h4 class="section-label">Project Details</h4>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Project Title</label>
+                                <input type="text" id="in-projTitle">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Detailed Description</label>
+                                <textarea id="in-projDesc" rows="5"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
             </div>
         </main>
     </div>
 
-    <script src="admin3.js"></script>
+    <!-- Link the same JS logic -->
+    <script src="adminscript.js"></script>
 </body>
 </html>
