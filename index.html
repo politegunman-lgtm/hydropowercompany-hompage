@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mamfe Hydro Energy | Advancing Cameroon's Clean Energy Future</title>
+  
+  <!-- Meta tags for SEO & Social -->
+  <meta name="description" content="Mamfe Hydro Energy is Cameroon's pioneer run-of-river hydropower company located in Mamfe, Manyu Division. Generating 165 MW of clean, sustainable baseload power.">
+  <meta name="keywords" content="Hydro energy Cameroon, Mamfe hydropower, Manyu River electricity, renewable energy Cameroon, run-of-river, clean energy Africa">
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet CSS for Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Main Stylesheet (Hitachi Energy Inspired) -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Hitachi Brand Red Stripe -->
+  <div class="hitachi-brand-stripe"></div>
+
+  <!-- Top Utility Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">
+          <span class="pulse-dot"></span> SCADA Online: Manyu Station
+        </span>
+        <a href="#scada-center" class="topbar-link">
+          <i class="fas fa-chart-line"></i> Generation: <strong style="color:#FFFFFF; margin-left:3px;">124.5 MW</strong>
+        </a>
+        <a href="#project-corridor" class="topbar-link">
+          <i class="fas fa-location-dot"></i> Mamfe, Manyu Division, Cameroon
+        </a>
+      </div>
+      <div class="topbar-right">
+        <a href="#sustainability" class="topbar-link">ESG & Sustainability 2026</a>
+        <a href="#contact" class="topbar-link">Investor Portal</a>
+        
+        <!-- Language Switcher -->
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Header & Mega Navigation -->
+  <header class="main-header">
+    <div class="container navbar-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-water"></i>
+        </div>
+        <div class="brand-text-wrapper">
+          <div class="brand-name">MAMFE <span>HYDRO</span></div>
+          <div class="brand-tagline">Energy Systems Cameroon</div>
+        </div>
+      </a>
+
+      <!-- Desktop Mega Navigation -->
+      <nav class="nav-menu">
+        <!-- Solutions Dropdown -->
+        <div class="nav-item has-dropdown">
+          <a href="#solutions" class="nav-link">
+            Solutions <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="mega-dropdown">
+            <div class="mega-grid">
+              <div>
+                <div class="mega-col-title">Generation & Storage</div>
+                <a href="#solutions" data-sol-key="sol-ror" class="mega-link-item">
+                  <i class="fas fa-water mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>Run-of-River Hydro</h4>
+                    <p>Continuous baseload generation without massive dams.</p>
+                  </div>
+                </a>
+                <a href="#solutions" class="mega-link-item">
+                  <i class="fas fa-battery-full mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>BESS & Stabilization</h4>
+                    <p>Battery storage for instantaneous grid support.</p>
+                  </div>
+                </a>
+              </div>
+
+              <div>
+                <div class="mega-col-title">Grid & Commercial</div>
+                <a href="#solutions" data-sol-key="sol-transmission" class="mega-link-item">
+                  <i class="fas fa-bolt mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>225kV Substation Intertie</h4>
+                    <p>Seamless connection to Cameroon's RIS grid.</p>
+                  </div>
+                </a>
+                <a href="#roi-calc" data-sol-key="sol-industrial" class="mega-link-item">
+                  <i class="fas fa-industry mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>Agro-Industrial PPAs</h4>
+                    <p>Dedicated 33kV lines for cocoa and palm mills.</p>
+                  </div>
+                </a>
+              </div>
+
+              <div>
+                <div class="mega-col-title">Digital & Microgrid</div>
+                <a href="#scada-center" class="mega-link-item">
+                  <i class="fas fa-network-wired mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>SCADA Digital Telemetry</h4>
+                    <p>Real-time AI river dispatch and monitoring.</p>
+                  </div>
+                </a>
+                <a href="#solutions" class="mega-link-item">
+                  <i class="fas fa-solar-panel mega-link-icon"></i>
+                  <div class="mega-link-text">
+                    <h4>Rural Smart Mini-Grids</h4>
+                    <p>Last-mile off-grid energy for Manyu villages.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="nav-item">
+          <a href="#project-corridor" class="nav-link">Projects & Grid</a>
+        </div>
+
+        <!-- Telemetry -->
+        <div class="nav-item">
+          <a href="#scada-center" class="nav-link">Live SCADA</a>
+        </div>
+
+        <!-- ROI Calculator -->
+        <div class="nav-item">
+          <a href="#roi-calc" class="nav-link">PPA Calculator</a>
+        </div>
+
+        <!-- Sustainability -->
+        <div class="nav-item">
+          <a href="#sustainability" class="nav-link">Sustainability & ESG</a>
+        </div>
+
+        <!-- About & Team -->
+        <div class="nav-item">
+          <a href="#about" class="nav-link">About Company</a>
+        </div>
+
+        <!-- Contact -->
+        <div class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Search Trigger -->
+        <button class="search-trigger-btn" title="Search Portal (Ctrl+K)">
+          <i class="fas fa-search"></i>
+        </button>
+
+        <!-- SCADA Pill Button -->
+        <a href="#scada-center" class="btn-scada-pill">
+          <span class="pulse-dot"></span> <span data-i18n="liveTelemetry">Live SCADA</span>
+        </a>
+
+        <!-- Contact / CTA Button -->
+        <a href="#contact" class="btn-cta-red" data-i18n="requestPpa">
+          Request PPA / Inquire
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button id="mobileMenuToggle" class="mobile-toggle-btn" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (HITACHI ENERGY STYLE CAROUSEL) -->
+  <section class="hero-section" id="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active" id="heroSlideBg" style="background-image: url('assets/images/hero-mamfe-dam.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-main-content">
+      <!-- Section Kicker -->
+      <div class="hero-kicker-wrapper">
+        <span class="kicker-line"></span>
+        <span class="hero-kicker" id="heroKicker">INSPIRING THE NEXT / ADVANCING A SUSTAINABLE ENERGY FUTURE</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="hero-title" id="heroTitle">
+        Powering the Electricity Era: <br>
+        <span class="highlight">165 MW of Clean Energy</span> for Cameroon
+      </h1>
+
+      <!-- Subtitle Description -->
+      <p class="hero-desc" id="heroDesc">
+        Harnessing the perennial flows of the Manyu River in Mamfe to deliver reliable, affordable, and zero-emission baseload electricity across South-West and North-West Cameroon.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-actions">
+        <a href="#solutions" id="heroCtaBtn" class="btn-hero-primary" data-i18n="exploreSolutions">
+          <i class="fas fa-bolt"></i> Explore Solutions
+        </a>
+        <a href="#scada-center" class="btn-hero-secondary" data-i18n="scadaLiveCenter">
+          <i class="fas fa-wave-square"></i> Live Telemetry SCADA
+        </a>
+      </div>
+
+      <!-- Story Selector Tabs (Hitachi Energy Signature Component) -->
+      <div class="hero-story-nav">
+        <button class="story-tab active" data-index="0">
+          <div class="story-progress-bar"><div class="story-progress-fill"></div></div>
+          <span class="story-num">01 / BASELOAD GENERATION</span>
+          <h3>Mamfe Gorge 165 MW Run-of-River Hydro Cascade</h3>
+        </button>
+
+        <button class="story-tab" data-index="1">
+          <div class="story-progress-bar"><div class="story-progress-fill"></div></div>
+          <span class="story-num">02 / INDUSTRIAL AGRO-POWER</span>
+          <h3>Dedicated Baseload for Manyu Cocoa & Palm Processing</h3>
+        </button>
+
+        <button class="story-tab" data-index="2">
+          <div class="story-progress-bar"><div class="story-progress-fill"></div></div>
+          <span class="story-num">03 / REGIONAL INTERTIE</span>
+          <h3>225kV Cross-Border Corridor to West African Power Pool</h3>
+        </button>
+      </div>
+
+      <!-- Floating Key Performance Metrics -->
+      <div class="hero-kpi-ribbon">
+        <div class="kpi-item">
+          <div class="kpi-value">165 <span class="kpi-unit">MW</span></div>
+          <div class="kpi-label">Target Generation Capacity</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">580 <span class="kpi-unit">GWh/yr</span></div>
+          <div class="kpi-label">Annual Clean Output</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">420k<span class="kpi-unit">+</span></div>
+          <div class="kpi-label">Citizens & Businesses Powered</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">310k <span class="kpi-unit">tCO2e</span></div>
+          <div class="kpi-label">Annual Carbon Abatement</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">99.85<span class="kpi-unit">%</span></div>
+          <div class="kpi-label">Substation Grid Availability</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE SCADA PLANT MONITORING SIMULATOR (HITACHI ENERGY DIGITAL SCADA) -->
+  <section class="section section-dark" id="scada-center">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker"><i class="fas fa-satellite-dish"></i> LIVE DIGITAL SCADA CENTER</span>
+        <h2 class="section-title">Real-Time Mamfe Hydro Telemetry & Grid Dispatch</h2>
+        <p class="section-desc">
+          Experience real-time supervisory control and data acquisition across the Manyu River cascade, Francis turbine units, and 225kV substation interties.
+        </p>
+      </div>
+
+      <div class="scada-container">
+        <!-- SCADA Top Bar -->
+        <div class="scada-topbar">
+          <div class="scada-title-wrap">
+            <div class="scada-icon"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <div class="scada-headline">MAMFE HYDRO DIGITAL DISPATCH CONSOLE - STATION #01</div>
+              <div style="font-size:0.75rem; color:#64748B; font-family:var(--font-mono);">GPS: 5°45'00"N 9°19'00"E | ELEVATION: 142m MSL</div>
+            </div>
+          </div>
+
+          <div class="scada-controls-wrap">
+            <span class="scada-status-tag">
+              <span class="pulse-dot"></span> SYSTEM SYNCHRONIZED
+            </span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="sim-label">Simulation Mode:</span>
+              <select id="scadaSimMode" class="sim-mode-select">
+                <option value="normal">Normal Base Flow (185 m³/s)</option>
+                <option value="dry">Dry Season Eco Mode (88 m³/s)</option>
+                <option value="rainy">Rainy Season Peak Flood (340 m³/s)</option>
+                <option value="industrial">Industrial Peak Surge (220 m³/s)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCADA Grid Layout -->
+        <div class="scada-grid-layout">
+          <!-- Left Telemetry Metrics -->
+          <div class="scada-left-metrics">
+            <!-- Active Generation -->
+            <div class="scada-metric-card">
+              <div class="metric-header">
+                <span class="metric-name">Active Generation Output</span>
+                <span class="metric-pill">4 TURBINES ONLINE</span>
+              </div>
+              <div class="metric-big-num">
+                <span id="scadaActivePower">124.5</span> <span class="metric-unit">MW</span>
+              </div>
+              <div class="metric-gauge-bar">
+                <div id="scadaPowerGauge" class="metric-gauge-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <!-- Manyu River Inflow -->
+            <div class="scada-metric-card accent-cyan">
+              <div class="metric-header">
+                <span class="metric-name">Manyu River Hydro Inflow</span>
+                <span class="metric-pill">WEIR SENSOR #03</span>
+              </div>
+              <div class="metric-big-num">
+                <span id="scadaRiverFlow">185.0</span> <span class="metric-unit">m³/s</span>
+              </div>
+              <div class="metric-gauge-bar">
+                <div id="scadaFlowGauge" class="metric-gauge-fill cyan" style="width: 53%;"></div>
+              </div>
+            </div>
+
+            <!-- Frequency & Voltage -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="scada-metric-card accent-green" style="padding:12px;">
+                <span class="metric-name" style="font-size:0.6875rem;">Grid Frequency</span>
+                <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); color:#34D399; margin-top:2px;">
+                  <span id="scadaGridFreq">50.00</span> <span style="font-size:0.8rem; color:#94A3B8;">Hz</span>
+                </div>
+              </div>
+
+              <div class="scada-metric-card accent-amber" style="padding:12px;">
+                <span class="metric-name" style="font-size:0.6875rem;">Substation Bus</span>
+                <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); color:#FBBF24; margin-top:2px;">
+                  <span id="scadaGridVolt">225.2</span> <span style="font-size:0.8rem; color:#94A3B8;">kV</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ecological Flow -->
+            <div class="scada-metric-card" style="padding:12px;">
+              <div class="metric-header">
+                <span class="metric-name" style="font-size:0.6875rem;">Fish Passage & Eco-Flow</span>
+                <span style="font-size:0.6875rem; color:#10B981; font-weight:600;"><i class="fas fa-check-circle"></i> 100% Compliant</span>
+              </div>
+              <div style="font-size:1.2rem; font-weight:700; font-family:var(--font-mono); color:#FFFFFF;">
+                <span id="scadaEcoFlow">33.3</span> m³/s <span style="font-size:0.75rem; color:#94A3B8;">(18% mandated minimum)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Telemetry: Turbines, Feeders & Waveform -->
+          <div class="scada-right-panel">
+            <!-- 4 Turbine Units -->
+            <div>
+              <div class="turbines-header">
+                <span style="font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#FFFFFF;">
+                  Francis Turbine Units Telemetry
+                </span>
+                <span style="font-size:0.75rem; color:#94A3B8;">Rated: 4 x 41.25 MW</span>
+              </div>
+
+              <div class="turbines-grid" style="margin-top:10px;">
+                <div class="turbine-unit-card online">
+                  <i class="fas fa-fan turbine-icon-spin"></i>
+                  <div class="turbine-tag">UNIT #1</div>
+                  <div class="turbine-status">ONLINE 375 RPM</div>
+                  <div class="turbine-mw" id="tUnit1Mw">32.1 MW</div>
+                </div>
+
+                <div class="turbine-unit-card online">
+                  <i class="fas fa-fan turbine-icon-spin"></i>
+                  <div class="turbine-tag">UNIT #2</div>
+                  <div class="turbine-status">ONLINE 375 RPM</div>
+                  <div class="turbine-mw" id="tUnit2Mw">31.8 MW</div>
+                </div>
+
+                <div class="turbine-unit-card online">
+                  <i class="fas fa-fan turbine-icon-spin"></i>
+                  <div class="turbine-tag">UNIT #3</div>
+                  <div class="turbine-status">ONLINE 375 RPM</div>
+                  <div class="turbine-mw" id="tUnit3Mw">30.5 MW</div>
+                </div>
+
+                <div class="turbine-unit-card online">
+                  <i class="fas fa-fan turbine-icon-spin"></i>
+                  <div class="turbine-tag">UNIT #4</div>
+                  <div class="turbine-status">ONLINE 375 RPM</div>
+                  <div class="turbine-mw" id="tUnit4Mw">30.1 MW</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Transmission Feeders -->
+            <div>
+              <span style="font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#FFFFFF;">
+                Active High-Voltage Transmission Dispatch
+              </span>
+              <div class="feeders-grid">
+                <div class="feeder-box">
+                  <div class="feeder-dest"><i class="fas fa-tower-broadcast"></i> Mamfe Town & Agro Ring</div>
+                  <div class="feeder-stats"><span>Load:</span> <strong id="feederMamfe" style="color:#FFFFFF;">28.4 MW</strong></div>
+                  <div class="feeder-stats" style="margin-top:2px;"><span>Line:</span> <span>33kV Double Ckt</span></div>
+                </div>
+
+                <div class="feeder-box">
+                  <div class="feeder-dest"><i class="fas fa-tower-cell"></i> Kumba / RIS Intertie</div>
+                  <div class="feeder-stats"><span>Load:</span> <strong id="feederKumba" style="color:#FFFFFF;">45.2 MW</strong></div>
+                  <div class="feeder-stats" style="margin-top:2px;"><span>Line:</span> <span>90kV Transmission</span></div>
+                </div>
+
+                <div class="feeder-box">
+                  <div class="feeder-dest"><i class="fas fa-bolt"></i> Ekok Cross-Border Link</div>
+                  <div class="feeder-stats"><span>Load:</span> <strong id="feederEkok" style="color:#FFFFFF;">50.9 MW</strong></div>
+                  <div class="feeder-stats" style="margin-top:2px;"><span>Line:</span> <span>132kV Interconnect</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-time 50Hz AC Waveform -->
+            <div class="waveform-container">
+              <div class="waveform-header">
+                <span><i class="fas fa-wave-square" style="color:#38BDF8;"></i> 50Hz Pure Sine Wave Phase Synchronization</span>
+                <span style="color:#10B981; font-weight:600;"><i class="fas fa-lock"></i> Phase Lock: Active (THD &lt; 1.2%)</span>
+              </div>
+              <canvas id="gridWaveCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HITACHI STYLE SOLUTION SHOWCASE -->
+  <section class="section section-subtle" id="solutions">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-kicker">ENTERPRISE ENERGY PORTFOLIO</span>
+        <h2 class="section-title">Advancing Cameroon's Clean Industrial Infrastructure</h2>
+        <p class="section-desc">
+          Engineered to international utility standards, Mamfe Hydro delivers a full spectrum of generation, transmission, and direct industrial power solutions.
+        </p>
+      </div>
+
+      <div class="solutions-grid">
+        <!-- Solution 1: Run of River -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/hero-mamfe-dam.jpg" class="solution-img" alt="Run of River Generation">
+            <span class="solution-tag">Baseload Generation</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">Run-of-River Hydroelectric Generation</h3>
+            <p class="solution-desc">
+              Utilizes the continuous velocity of the Manyu River to produce dependable baseload power with zero reservoir displacement and minimal ecological footprint.
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Capacity</span>
+                <span class="spec-val">165 MW Total</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Turbine Type</span>
+                <span class="spec-val">Vertical Francis</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <button class="link-arrow" data-sol-key="sol-ror">
+                Technical Specifications <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution 2: 225kV Substation -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/substation-grid.jpg" class="solution-img" alt="Substation Grid">
+            <span class="solution-tag">High Voltage Grid</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">225kV / 90kV Substation Interconnection</h3>
+            <p class="solution-desc">
+              Hitachi Energy-standard gas-insulated switchgear (GIS) and digital substation automation feeding Cameroon's Southern Interconnected System (RIS).
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Transformation</span>
+                <span class="spec-val">300 MVA Power</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Automation</span>
+                <span class="spec-val">IEC 61850 SCADA</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <button class="link-arrow" data-sol-key="sol-transmission">
+                Grid Architecture <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution 3: Agro-Industrial PPAs -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/community-impact.jpg" class="solution-img" alt="Agro-industrial Power">
+            <span class="solution-tag">Commercial Offtake</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">Direct Agro-Industrial Power (PPAs)</h3>
+            <p class="solution-desc">
+              Dedicated 33kV high-reliability industrial feeders tailored for Manyu cocoa processing mills, oil palm factories, and agricultural refrigeration hubs.
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Cost Reduction</span>
+                <span class="spec-val">Up to 65% vs Diesel</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Power Uptime</span>
+                <span class="spec-val">99.9% Guaranteed</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <button class="link-arrow" data-sol-key="sol-industrial">
+                Explore PPA Rates <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution 4: Rural Mini-Grids -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/engineer-team.jpg" class="solution-img" alt="Rural Mini-Grids">
+            <span class="solution-tag">Social Electrification</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">Decentralized Smart Mini-Grids</h3>
+            <p class="solution-desc">
+              Smart localized mini-hydro distribution networks delivering 24/7 prepaid electricity to remote farming villages, clinics, and schools across Manyu.
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Villages Served</span>
+                <span class="spec-val">34 Communities</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Metering</span>
+                <span class="spec-val">Smart STS Token</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <a href="#contact" class="link-arrow">
+                Mini-Grid Program <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution 5: SCADA Automation -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/control-room.jpg" class="solution-img" alt="SCADA Control Room">
+            <span class="solution-tag">Digital Intelligence</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">AI Predictive Hydro Dispatch & SCADA</h3>
+            <p class="solution-desc">
+              Cloud-integrated hydrological forecasting combining satellite precipitation radar with real-time Manyu River catchment sensors for optimal generation dispatch.
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Forecast Window</span>
+                <span class="spec-val">7-Day Lookahead</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Efficiency Gain</span>
+                <span class="spec-val">+14.2% Yield</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <a href="#scada-center" class="link-arrow">
+                Live Dispatch Center <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution 6: Cross-Border Trade -->
+        <div class="solution-card">
+          <div class="solution-img-wrapper">
+            <img src="assets/images/turbine-hall.jpg" class="solution-img" alt="Cross-border Intertie">
+            <span class="solution-tag">Regional Trade</span>
+          </div>
+          <div class="solution-content">
+            <h3 class="solution-title">Cross-Border Clean Power Corridor</h3>
+            <p class="solution-desc">
+              High-capacity 132kV transmission intertie linking Mamfe to the Ekok border crossing, enabling bilateral energy trade with the West African Power Pool.
+            </p>
+            <div class="solution-specs">
+              <div class="spec-item">
+                <span class="spec-title">Intertie Length</span>
+                <span class="spec-val">65 km Corridor</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-title">Voltage Level</span>
+                <span class="spec-val">132 kV AC Line</span>
+              </div>
+            </div>
+            <div class="solution-footer">
+              <a href="#project-corridor" class="link-arrow">
+                Corridor Roadmap <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PROJECT MAP & MAMFE CORRIDOR -->
+  <section class="section" id="project-corridor">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">MAMFE INFRASTRUCTURE CORRIDOR</span>
+        <h2 class="section-title">Interactive Manyu River Hydropower GIS Map</h2>
+        <p class="section-desc">
+          Click any project installation or transmission node on the map to inspect live engineering parameters, generation metrics, and construction status.
+        </p>
+      </div>
+
+      <div class="map-section-wrapper">
+        <!-- Leaflet Map Container -->
+        <div class="map-container-box">
+          <div id="projectMap"></div>
+        </div>
+
+        <!-- Interactive Map Sidebar -->
+        <div class="map-sidebar">
+          <div>
+            <div class="map-info-header">
+              <span id="mapSelectedBadge" class="map-badge">MAIN GENERATION PLANT</span>
+              <h3 id="mapSelectedTitle" class="map-info-title">Mamfe Gorge Hydropower Station</h3>
+              <p id="mapSelectedDesc" class="map-info-desc">
+                Flagship run-of-river installation featuring 4 high-efficiency Francis turbine units, subterranean powerhouse, and ecological fish bypass channel.
+              </p>
+            </div>
+
+            <!-- Key Specs Display -->
+            <div style="background:var(--bg-subtle); padding:16px; border-radius:var(--radius-sm); margin-bottom:18px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Capacity</span>
+                  <div id="mapSelectedCap" style="font-size:0.9375rem; font-weight:800; font-family:var(--font-mono); color:var(--text-primary);">120 MW Baseload</div>
+                </div>
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Status</span>
+                  <div id="mapSelectedStatus" style="font-size:0.9375rem; font-weight:700; color:#10B981;">EPC Phase 1</div>
+                </div>
+                <div style="grid-column: span 2;">
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Hydraulics & Tech</span>
+                  <div id="mapSelectedHead" style="font-size:0.875rem; color:var(--text-secondary);">48 meters hydraulic head</div>
+                </div>
+              </div>
+            </div>
+
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">
+              Explore Project Corridor Nodes:
+            </span>
+
+            <!-- Clickable Node List -->
+            <div class="map-pins-list">
+              <div class="map-pin-item active" data-loc-id="loc-mamfe-gorge">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-water"></i></div>
+                  <div>
+                    <div class="pin-text-name">Mamfe Gorge Station</div>
+                    <div class="pin-text-cap">120 MW Baseload Plant</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Active Site</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-manyu-weir">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-layer-group"></i></div>
+                  <div>
+                    <div class="pin-text-name">Manyu Cascade Weir</div>
+                    <div class="pin-text-cap">45 MW Silt Trap & Reg.</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Design</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-substation">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-bolt"></i></div>
+                  <div>
+                    <div class="pin-text-name">Mamfe 225kV Substation</div>
+                    <div class="pin-text-cap">300 MVA Transformation</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Ready</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-agro-park">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-industry"></i></div>
+                  <div>
+                    <div class="pin-text-name">Agro-Industrial Park</div>
+                    <div class="pin-text-cap">25 MW Cocoa & Palm Feeder</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">PPA</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-ekok-border">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-globe-africa"></i></div>
+                  <div>
+                    <div class="pin-text-name">Ekok Cross-Border Intertie</div>
+                    <div class="pin-text-cap">132 kV WAPP Link</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Intertie</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-cta-red" style="text-align:center; justify-content:center;">
+            Inquire About Grid Access
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CLEAN ENERGY & ROI CALCULATOR -->
+  <section class="section section-subtle" id="roi-calc">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-kicker" data-i18n="calcHeading">CLEAN ENERGY SAVINGS CALCULATOR</span>
+        <h2 class="section-title">Evaluate Your Transition From Diesel to Mamfe Hydro</h2>
+        <p class="section-desc" data-i18n="calcSub">
+          Calculate how much your industrial facility or community can save by switching from diesel to Mamfe Hydro power.
+        </p>
+      </div>
+
+      <div class="calc-card">
+        <!-- Left: Inputs -->
+        <div class="calc-inputs">
+          <div class="calc-group">
+            <label class="calc-label">Select Consumer Profile:</label>
+            <select id="calcClientType" class="calc-select">
+              <option value="cocoa">Commercial Cocoa Processing Mill (Mamfe Central)</option>
+              <option value="palm">Palm Oil Extraction Plant (Manyu Basin)</option>
+              <option value="hospital">Mamfe District Hospital & Medical Complex</option>
+              <option value="microgrid">Municipal / Regional Off-Grid Utility</option>
+            </select>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label" data-i18n="monthlyDemand">Monthly Energy Consumption (MWh):</span>
+              <span id="calcMwhVal" class="calc-val-display">180 MWh / mo</span>
+            </div>
+            <input type="range" id="calcMwhSlider" class="calc-slider" min="20" max="1000" step="10" value="180">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">
+              <span>20 MWh</span>
+              <span>500 MWh</span>
+              <span>1000 MWh</span>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label" data-i18n="dieselTariff">Current Diesel Generator Cost (XAF / kWh):</span>
+              <span id="calcTariffVal" class="calc-val-display">230 XAF / kWh</span>
+            </div>
+            <input type="range" id="calcTariffSlider" class="calc-slider" min="120" max="380" step="5" value="230">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">
+              <span>120 XAF</span>
+              <span>230 XAF (Avg Cameroon)</span>
+              <span>380 XAF</span>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:14px; font-size:0.8125rem; color:var(--text-secondary);">
+            <strong style="color:var(--hitachi-red);"><i class="fas fa-info-circle"></i> Mamfe Hydro Clean PPA Tariff:</strong> Fixed at <strong>75 XAF / kWh</strong> (stable 15-year indexation, zero fuel volatility).
+          </div>
+        </div>
+
+        <!-- Right: Real-time Calculated Results -->
+        <div class="calc-results-box">
+          <div class="results-top">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--hitachi-red); text-transform:uppercase; letter-spacing:1.5px;">ESTIMATED IMPACT</span>
+            <h3>Annual Transition Economics</h3>
+
+            <div class="big-saving-row">
+              <span class="big-saving-label" data-i18n="calcResultEst">Estimated Annual Savings</span>
+              <div id="resAnnualSavings" class="big-saving-num">
+                334.8M <span style="font-size:1.1rem; color:#94A3B8;">XAF/yr</span>
+              </div>
+            </div>
+
+            <div class="results-metrics-grid">
+              <div class="res-metric-item">
+                <span class="res-metric-label" data-i18n="co2Abated">CO2 Emissions Abated</span>
+                <span id="resCo2" class="res-metric-val">1,555 tCO2e</span>
+              </div>
+
+              <div class="res-metric-item">
+                <span class="res-metric-label" data-i18n="dieselSaved">Diesel Fuel Saved</span>
+                <span id="resDiesel" class="res-metric-val">561,600 Liters</span>
+              </div>
+
+              <div class="res-metric-item">
+                <span class="res-metric-label">Mamfe Hydro Cost Ratio</span>
+                <span class="res-metric-val" style="color:#38BDF8;">67.4% Savings</span>
+              </div>
+
+              <div class="res-metric-item">
+                <span class="res-metric-label" data-i18n="roiPeriod">Payback Acceleration</span>
+                <span id="resPayback" class="res-metric-val">18 Months</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <a href="#contact" class="btn-cta-red" style="width:100%; text-align:center; justify-content:center;">
+              Request Formal Industrial PPA Proposal
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HITACHI SOCIAL INNOVATION & ESG PILLARS -->
+  <section class="section" id="sustainability">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-kicker">HITACHI-STANDARD SOCIAL INNOVATION</span>
+        <h2 class="section-title">Advancing Sustainable Value for Manyu & Cameroon</h2>
+        <p class="section-desc">
+          Rooted in our commitment to environmental stewardship, local Manyu workforce empowerment, and rigorous international governance.
+        </p>
+      </div>
+
+      <div class="esg-grid">
+        <!-- Planet -->
+        <div class="esg-card">
+          <div class="esg-icon-circle"><i class="fas fa-leaf"></i></div>
+          <span class="esg-pillar">Planet</span>
+          <h3>Zero-Inundation Run-of-River</h3>
+          <p>
+            No massive dams or human relocation. Preserves the natural Cross River basin aquatic ecosystem with 18% mandatory minimum ecological flow bypass.
+          </p>
+        </div>
+
+        <!-- People -->
+        <div class="esg-card">
+          <div class="esg-icon-circle"><i class="fas fa-users"></i></div>
+          <span class="esg-pillar">People</span>
+          <h3>85% Local Workforce & STEM</h3>
+          <p>
+            The Mamfe Hydro Engineering Academy trains local technicians from Manyu Division in high-voltage substation maintenance and hydraulic systems.
+          </p>
+        </div>
+
+        <!-- Prosperity -->
+        <div class="esg-card">
+          <div class="esg-icon-circle"><i class="fas fa-seedling"></i></div>
+          <span class="esg-pillar">Prosperity</span>
+          <h3>Agro-Value Multiplier</h3>
+          <p>
+            Enabling local Cameroonian farmers to process raw cocoa and palm oil on-site with 24/7 power, adding over 400% commercial value to exports.
+          </p>
+        </div>
+
+        <!-- Governance -->
+        <div class="esg-card">
+          <div class="esg-icon-circle"><i class="fas fa-scale-balanced"></i></div>
+          <span class="esg-pillar">Governance</span>
+          <h3>Equator Principles & IFC</h3>
+          <p>
+            Strict adherence to International Finance Corporation (IFC) Performance Standards, Cameroon MINEE approvals, and ARSEL electricity regulations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & MAMFE ENGINEERING LEADERSHIP -->
+  <section class="section section-subtle" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">ENGINEERING EXCELLENCE IN MAMFE</span>
+        <h2 class="section-title">Pioneering Cameroon's Next Generation Hydro Startup</h2>
+        <p class="section-desc">
+          Headquartered in Mamfe, South West Cameroon, our multidisciplinary team pairs Cameroonian engineering talent with world-class international hydro specialists.
+        </p>
+      </div>
+
+      <div class="leadership-grid">
+        <!-- Leader 1 -->
+        <div class="leader-card">
+          <div class="leader-img-box">
+            <img src="assets/images/engineer-team.jpg" alt="Chief Executive Officer">
+          </div>
+          <div class="leader-info">
+            <h3 class="leader-name">Eng. Ayuk Emmanuel</h3>
+            <div class="leader-role">Managing Director & CEO</div>
+            <p class="leader-bio">
+              Former Senior Hydro Project Lead with 18+ years across Central African energy infrastructure and hydraulic civil works.
+            </p>
+          </div>
+        </div>
+
+        <!-- Leader 2 -->
+        <div class="leader-card">
+          <div class="leader-img-box">
+            <img src="assets/images/engineer-portrait.jpg" alt="Chief Technology Officer">
+          </div>
+          <div class="leader-info">
+            <h3 class="leader-name">Dr. Brenda Tabot</h3>
+            <div class="leader-role">Chief Technology Officer</div>
+            <p class="leader-bio">
+              Ph.D. in High-Voltage Electrical Systems and SCADA Automation; specialist in sub-Saharan grid synchronization and microgrid protection.
+            </p>
+          </div>
+        </div>
+
+        <!-- Leader 3 -->
+        <div class="leader-card">
+          <div class="leader-img-box">
+            <img src="assets/images/control-room.jpg" alt="Head of Operations">
+          </div>
+          <div class="leader-info">
+            <h3 class="leader-name">Eng. Divine Enow</h3>
+            <div class="leader-role">Head of Plant Operations</div>
+            <p class="leader-bio">
+              Hydraulic systems engineer with deep expertise in Francis runner maintenance, silt management, and Manyu hydrological modeling.
+            </p>
+          </div>
+        </div>
+
+        <!-- Leader 4 -->
+        <div class="leader-card">
+          <div class="leader-img-box">
+            <img src="assets/images/community-impact.jpg" alt="ESG & Community Director">
+          </div>
+          <div class="leader-info">
+            <h3 class="leader-name">Grace Arrey-Mbi</h3>
+            <div class="leader-role">Director of ESG & Community Relations</div>
+            <p class="leader-bio">
+              Champion of community trust fund investments, Manyu youth apprenticeships, and environmental biodiversity preservation programs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST NEWS & THOUGHT LEADERSHIP (HITACHI EDITORIAL STYLE) -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">THOUGHT LEADERSHIP & INSIGHTS</span>
+        <h2 class="section-title">Latest Articles, Bulletins & Project Milestones</h2>
+        <p class="section-desc">
+          Perspectives on Cameroon's energy transition, baseload hydro reliability, and regional grid interconnection.
+        </p>
+      </div>
+
+      <div class="news-grid">
+        <!-- Article 1 -->
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="assets/images/hero-mamfe-dam.jpg" alt="Electricity Sovereignty">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Thought Leadership</span>
+              <span>• August 2026</span>
+            </div>
+            <h3 class="news-title">Electricity is no longer about energy. It’s about Cameroon's industrial sovereignty.</h3>
+            <p class="news-excerpt">
+              Why decentralized run-of-river baseload power across the South-West is vital to insulating Cameroon's cocoa processing from international oil shocks.
+            </p>
+            <a href="#contact" class="link-arrow">Read Full Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="assets/images/substation-grid.jpg" alt="Substation Commissioning">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Project Milestone</span>
+              <span>• July 2026</span>
+            </div>
+            <h3 class="news-title">Mamfe 225kV Grid Substation passes high-voltage pre-commissioning tests.</h3>
+            <p class="news-excerpt">
+              Successful synchronization with the Southern Interconnected Grid establishes Mamfe as the premier energy nexus in Manyu Division.
+            </p>
+            <a href="#contact" class="link-arrow">Read Full Report <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="assets/images/community-impact.jpg" alt="Community Electrification">
+          </div>
+          <div class="news-content">
+            <div class="news-meta">
+              <span class="news-category">Community Impact</span>
+              <span>• June 2026</span>
+            </div>
+            <h3 class="news-title">Lighting 24 rural healthcare clinics across Manyu with continuous hydro power.</h3>
+            <p class="news-excerpt">
+              How the Mamfe Community Trust Fund is deploying cold chain vaccine refrigeration and 24/7 surgical lighting to off-grid clinics.
+            </p>
+            <a href="#contact" class="link-arrow">Read Case Study <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS & APPRENTICESHIPS -->
+  <section class="section section-subtle" id="careers">
+    <div class="container">
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:40px; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; align-items:center;">
+        <div>
+          <span class="section-kicker">CAREERS AT MAMFE HYDRO</span>
+          <h2 style="font-size:2rem; font-weight:800; color:var(--text-primary); margin-bottom:12px;">
+            Join Our Mission to Electrify Cameroon's Future
+          </h2>
+          <p style="font-size:1rem; color:var(--text-secondary); line-height:1.6; margin-bottom:20px;">
+            We are hiring electrical substation engineers, hydro turbine mechanics, GIS analysts, and SCADA automation specialists at our Mamfe engineering headquarters.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:0.75rem; background:var(--bg-subtle); padding:6px 12px; border-radius:var(--radius-full); font-weight:600; border:1px solid var(--border-color);">
+              <i class="fas fa-briefcase" style="color:var(--hitachi-red); margin-right:4px;"></i> 8 Open Roles in Mamfe
+            </span>
+            <span style="font-size:0.75rem; background:var(--bg-subtle); padding:6px 12px; border-radius:var(--radius-full); font-weight:600; border:1px solid var(--border-color);">
+              <i class="fas fa-graduation-cap" style="color:var(--hydro-blue); margin-right:4px;"></i> 2026 Youth Apprenticeship
+            </span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+          <a href="#contact" class="btn-hero-primary" style="text-align:center; justify-content:center;">
+            View Open Positions & Apply
+          </a>
+          <a href="#contact" class="btn-hero-secondary" style="color:var(--text-primary) !important; border-color:var(--border-color); text-align:center; justify-content:center;">
+            Submit CV to Talent Desk
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CONTACT & PPA INQUIRIES -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="contactUsTitle">PARTNER WITH MAMFE HYDRO ENERGY</span>
+        <h2 class="section-title">Commercial Inquiries, PPAs & Investor Relations</h2>
+        <p class="section-desc">
+          Connect directly with our commercial desk in Mamfe or schedule an engineering consultation.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info-panel">
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--text-primary); margin-bottom:24px;">
+            Mamfe Operating Headquarters
+          </h3>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-box"><i class="fas fa-location-dot"></i></div>
+            <div class="contact-text">
+              <h4>Physical Headquarters</h4>
+              <p>Hydro House, Commercial Avenue, Mamfe Town, Manyu Division, South West Region, Cameroon</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+            <div class="contact-text">
+              <h4>Commercial & Offtake Inquiries</h4>
+              <p>ppa@mamfehydro.cm | info@mamfehydro.cm</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-box"><i class="fas fa-phone"></i></div>
+            <div class="contact-text">
+              <h4>Dispatch & SCADA Operations Desk</h4>
+              <p>+237 233 44 88 90 / +237 670 12 34 56</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-box"><i class="fas fa-file-shield"></i></div>
+            <div class="contact-text">
+              <h4>Regulatory Compliance</h4>
+              <p>MINEE Permit #CM-HYDRO-2024-088 | ARSEL Grid License #2025-014</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact / PPA Form -->
+        <div class="contact-form-panel">
+          <form id="ppaInquiryForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-input" placeholder="e.g. Roland Tambe" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Organization / Company *</label>
+                <input type="text" class="form-input" placeholder="e.g. Manyu Cocoa Cooperative" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-input" placeholder="name@company.cm" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" class="form-input" placeholder="+237 6..." required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nature of Inquiry *</label>
+              <select class="form-select-ctrl" required>
+                <option value="">Select inquiry category...</option>
+                <option value="ppa">Agro-Industrial Direct Power Agreement (PPA)</option>
+                <option value="investor">Equity / Debt Investment & Financing</option>
+                <option value="grid">Grid Interconnection / National Transmission</option>
+                <option value="procurement">Equipment Supplier & EPC Contractor</option>
+                <option value="career">Career / Engineering Apprenticeship</option>
+                <option value="community">Manyu Community Trust Fund Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Estimated Monthly Power Requirement (Optional)</label>
+              <input type="text" class="form-input" placeholder="e.g. 250 kVA / 1.5 MVA industrial load">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Message / Project Details *</label>
+              <textarea class="form-textarea" rows="4" placeholder="Describe your power requirements or partnership proposal..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-cta-red" style="width:100%; justify-content:center; padding:12px;" data-i18n="formSubmitBtn">
+              <i class="fas fa-paper-plane"></i> Submit Official Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL MEGA FOOTER (HITACHI ENERGY STYLE) -->
+  <footer class="global-footer">
+    <div class="container">
+      <!-- Newsletter Banner -->
+      <div class="footer-newsletter-banner">
+        <div class="newsletter-text">
+          <h3>Subscribe to Mamfe Energy Transition Reports</h3>
+          <p>Get quarterly hydrological data, power market bulletins, and project commissioning updates.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Enter corporate email..." required>
+          <button type="submit" class="btn-cta-red">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Main Footer Grid -->
+      <div class="footer-main-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon"><i class="fas fa-water"></i></div>
+            <div class="brand-text-wrapper">
+              <div class="brand-name" style="color:#FFFFFF;">MAMFE <span>HYDRO</span></div>
+              <div class="brand-tagline">Energy Systems Cameroon</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Mamfe Hydro Energy is an independent clean power producer pioneering sustainable run-of-river generation in Manyu Division, South West Cameroon. Advancing clean, secure, and affordable electricity for all.
+          </p>
+          <div class="footer-badges-row">
+            <span class="footer-badge-pill">ISO 14001 Certified</span>
+            <span class="footer-badge-pill">MINEE Regulated</span>
+            <span class="footer-badge-pill">ARSEL Approved</span>
+            <span class="footer-badge-pill">Equator Principles</span>
+          </div>
+        </div>
+
+        <!-- Col 1: Solutions -->
+        <div>
+          <div class="footer-col-title">Solutions</div>
+          <ul class="footer-links-list">
+            <li><a href="#solutions" class="footer-link">Run-of-River Hydro</a></li>
+            <li><a href="#solutions" class="footer-link">225kV Substation Intertie</a></li>
+            <li><a href="#roi-calc" class="footer-link">Agro-Industrial PPAs</a></li>
+            <li><a href="#solutions" class="footer-link">Decentralized Mini-Grids</a></li>
+            <li><a href="#scada-center" class="footer-link">Digital SCADA Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Projects -->
+        <div>
+          <div class="footer-col-title">Projects & Grid</div>
+          <ul class="footer-links-list">
+            <li><a href="#project-corridor" class="footer-link">Mamfe Gorge 120MW</a></li>
+            <li><a href="#project-corridor" class="footer-link">Manyu Cascade 45MW</a></li>
+            <li><a href="#project-corridor" class="footer-link">Ekok Cross-Border Link</a></li>
+            <li><a href="#project-corridor" class="footer-link">Kumba Transmission Line</a></li>
+            <li><a href="#project-corridor" class="footer-link">Interactive GIS Map</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Sustainability -->
+        <div>
+          <div class="footer-col-title">Sustainability</div>
+          <ul class="footer-links-list">
+            <li><a href="#sustainability" class="footer-link">Net Zero 2035 Vision</a></li>
+            <li><a href="#sustainability" class="footer-link">Cross River Biodiversity</a></li>
+            <li><a href="#sustainability" class="footer-link">Manyu Community Trust</a></li>
+            <li><a href="#careers" class="footer-link">Youth Apprenticeship</a></li>
+            <li><a href="#sustainability" class="footer-link">ESG Impact Report 2026</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Corporate -->
+        <div>
+          <div class="footer-col-title">Corporate</div>
+          <ul class="footer-links-list">
+            <li><a href="#about" class="footer-link">Company Profile</a></li>
+            <li><a href="#about" class="footer-link">Executive Leadership</a></li>
+            <li><a href="#careers" class="footer-link">Careers in Mamfe</a></li>
+            <li><a href="#news" class="footer-link">Press & Media</a></li>
+            <li><a href="#contact" class="footer-link">Investor Relations</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <div>
+          &copy; 2026 Mamfe Hydro Energy Ltd. All rights reserved. Headquartered in Mamfe, Cameroon.
+        </div>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Grid Code Compliance</a>
+          <a href="#">Ethics & Anti-Corruption</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEARCH MODAL OVERLAY (CTRL+K / CMD+K) -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="search-modal-box">
+      <div class="search-modal-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="modalSearchInput" class="search-modal-input" placeholder="Search Mamfe Hydro solutions, telemetry, projects, or news...">
+        <button id="searchCloseBtn" class="search-close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="search-results-list" id="searchResultsList">
+        <p style="color:#94A3B8; font-size:0.875rem; text-align:center; padding:20px 0;">
+          Type to search solutions, generation assets, telemetry, or news...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC DETAIL MODAL (QUICK-VIEW) -->
+  <div class="modal-overlay" id="genericDetailModal">
+    <div class="generic-modal-box">
+      <button id="genericModalClose" style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:1.25rem; color:var(--text-muted); cursor:pointer;">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="genericModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects & Infrastructure Corridor | Mamfe Hydro Energy</title>
+  <meta name="description" content="Explore Mamfe Hydro Energy's 165 MW project portfolio on the Manyu River: Mamfe Gorge 120MW, Manyu Cascade 45MW, and Ekok Cross-Border 132kV Intertie.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <div class="hitachi-brand-stripe"></div>
+
+  <!-- Top Utility Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge"><span class="pulse-dot"></span> SCADA Online: Manyu Station</span>
+        <a href="index.html#scada-center" class="topbar-link"><i class="fas fa-chart-line"></i> Generation: <strong style="color:#FFFFFF;">124.5 MW</strong></a>
+      </div>
+      <div class="topbar-right">
+        <a href="sustainability.html" class="topbar-link">ESG & Sustainability 2026</a>
+        <a href="contact.html" class="topbar-link">Investor Portal</a>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fas fa-water"></i></div>
+        <div class="brand-text-wrapper">
+          <div class="brand-name">MAMFE <span>HYDRO</span></div>
+          <div class="brand-tagline">Energy Systems Cameroon</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="solutions.html" class="nav-link">Solutions</a></div>
+        <div class="nav-item"><a href="projects.html" class="nav-link active">Projects & Grid</a></div>
+        <div class="nav-item"><a href="index.html#scada-center" class="nav-link">Live SCADA</a></div>
+        <div class="nav-item"><a href="sustainability.html" class="nav-link">Sustainability & ESG</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger-btn" title="Search Portal (Ctrl+K)"><i class="fas fa-search"></i></button>
+        <a href="contact.html" class="btn-cta-red">Request PPA</a>
+        <button id="mobileMenuToggle" class="mobile-toggle-btn" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section style="background: linear-gradient(rgba(10,15,29,0.88), rgba(10,15,29,0.95)), url('assets/images/hero-mamfe-dam.jpg') center/cover; padding: 160px 0 80px; color: #FFFFFF;">
+    <div class="container">
+      <div class="hero-kicker-wrapper">
+        <span class="kicker-line"></span>
+        <span class="hero-kicker">INFRASTRUCTURE ASSET PORTFOLIO</span>
+      </div>
+      <h1 style="font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800; max-width: 850px; line-height: 1.15; margin-bottom: 20px;">
+        The Manyu River Hydropower Cascade & Transmission Corridor
+      </h1>
+      <p style="font-size: 1.15rem; color: #E2E8F0; max-width: 700px; line-height: 1.6;">
+        A strategic multi-asset hydro corridor strategically situated in Mamfe, South West Cameroon, engineered for maximum energy yield with minimal environmental displacement.
+      </p>
+    </div>
+  </section>
+
+  <!-- Project Corridor Map Section -->
+  <section class="section" id="project-corridor">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">GIS INTERACTIVE MAP</span>
+        <h2 class="section-title">Manyu River Hydropower Geography</h2>
+        <p class="section-desc">
+          Click the map locations to inspect live generation metrics, rated flow, and construction status.
+        </p>
+      </div>
+
+      <div class="map-section-wrapper">
+        <div class="map-container-box">
+          <div id="projectMap"></div>
+        </div>
+
+        <div class="map-sidebar">
+          <div>
+            <div class="map-info-header">
+              <span id="mapSelectedBadge" class="map-badge">MAIN GENERATION PLANT</span>
+              <h3 id="mapSelectedTitle" class="map-info-title">Mamfe Gorge Hydropower Station</h3>
+              <p id="mapSelectedDesc" class="map-info-desc">
+                Flagship run-of-river installation featuring 4 high-efficiency Francis turbine units, subterranean powerhouse, and ecological fish bypass channel.
+              </p>
+            </div>
+
+            <div style="background:var(--bg-subtle); padding:16px; border-radius:var(--radius-sm); margin-bottom:18px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Capacity</span>
+                  <div id="mapSelectedCap" style="font-size:0.9375rem; font-weight:800; font-family:var(--font-mono); color:var(--text-primary);">120 MW Baseload</div>
+                </div>
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Status</span>
+                  <div id="mapSelectedStatus" style="font-size:0.9375rem; font-weight:700; color:#10B981;">EPC Phase 1</div>
+                </div>
+                <div style="grid-column: span 2;">
+                  <span style="font-size:0.6875rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Hydraulics & Tech</span>
+                  <div id="mapSelectedHead" style="font-size:0.875rem; color:var(--text-secondary);">48 meters hydraulic head</div>
+                </div>
+              </div>
+            </div>
+
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">
+              Select Asset:
+            </span>
+
+            <div class="map-pins-list">
+              <div class="map-pin-item active" data-loc-id="loc-mamfe-gorge">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-water"></i></div>
+                  <div>
+                    <div class="pin-text-name">Mamfe Gorge Station</div>
+                    <div class="pin-text-cap">120 MW Baseload Plant</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Active Site</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-manyu-weir">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-layer-group"></i></div>
+                  <div>
+                    <div class="pin-text-name">Manyu Cascade Weir</div>
+                    <div class="pin-text-cap">45 MW Silt Trap & Reg.</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Design</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-substation">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-bolt"></i></div>
+                  <div>
+                    <div class="pin-text-name">Mamfe 225kV Substation</div>
+                    <div class="pin-text-cap">300 MVA Transformation</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Ready</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-agro-park">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-industry"></i></div>
+                  <div>
+                    <div class="pin-text-name">Agro-Industrial Park</div>
+                    <div class="pin-text-cap">25 MW Cocoa & Palm Feeder</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">PPA</span>
+              </div>
+
+              <div class="map-pin-item" data-loc-id="loc-ekok-border">
+                <div class="pin-left">
+                  <div class="pin-icon-box"><i class="fas fa-globe-africa"></i></div>
+                  <div>
+                    <div class="pin-text-name">Ekok Cross-Border Intertie</div>
+                    <div class="pin-text-cap">132 kV WAPP Link</div>
+                  </div>
+                </div>
+                <span class="pin-status-pill">Intertie</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-cta-red" style="text-align:center; justify-content:center;">
+            Inquire About Grid Access
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="global-footer">
+    <div class="container">
+      <div class="footer-main-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon"><i class="fas fa-water"></i></div>
+            <div class="brand-text-wrapper">
+              <div class="brand-name" style="color:#FFFFFF;">MAMFE <span>HYDRO</span></div>
+              <div class="brand-tagline">Energy Systems Cameroon</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Independent clean power producer pioneering sustainable run-of-river generation in Manyu Division, South West Cameroon.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Projects</div>
+          <ul class="footer-links-list">
+            <li><a href="projects.html" class="footer-link">Mamfe Gorge 120MW</a></li>
+            <li><a href="projects.html" class="footer-link">Manyu Cascade 45MW</a></li>
+            <li><a href="projects.html" class="footer-link">Ekok Intertie</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links-list">
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="sustainability.html" class="footer-link">Sustainability</a></li>
+            <li><a href="contact.html" class="footer-link">Contact Desk</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Offtake</div>
+          <ul class="footer-links-list">
+            <li><a href="index.html#roi-calc" class="footer-link">PPA Calculator</a></li>
+            <li><a href="contact.html" class="footer-link">Request Tariff</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link">MINEE Permit #088</a></li>
+            <li><a href="#" class="footer-link">ARSEL License #014</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 Mamfe Hydro Energy Ltd. Mamfe, Cameroon.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
